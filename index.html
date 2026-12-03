@@ -49,7 +49,7 @@ projectCards.forEach(card=>{
  }
  card.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||reducedMotion)return;const r=visual.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--tilt-x',(px*5).toFixed(2)+'deg');card.style.setProperty('--tilt-y',(py*-5).toFixed(2)+'deg');card.style.setProperty('--image-shift-x',(px*12).toFixed(1)+'px');card.style.setProperty('--image-shift-y',(py*9).toFixed(1)+'px');card.classList.add('is-touch-active');clearTimeout(touchReset);touchReset=setTimeout(()=>{card.classList.remove('is-touch-active');card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg');card.style.setProperty('--image-shift-x','0px');card.style.setProperty('--image-shift-y','0px')},420)});
 });
-document.querySelectorAll('.skill').forEach(skill=>{let timer=0;skill.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||reducedMotion)return;skill.classList.add('is-touch-active');clearTimeout(timer);timer=setTimeout(()=>skill.classList.remove('is-touch-active'),320)}});
+document.querySelectorAll('.skill').forEach(skill=>{let timer=0;skill.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||reducedMotion)return;skill.classList.add('is-touch-active');clearTimeout(timer);timer=setTimeout(()=>skill.classList.remove('is-touch-active'),320)});});
 const depthCards=document.querySelectorAll('.project');
 if(!reducedMotion&&'IntersectionObserver'in window){
  const visibleDepthCards=new Set();let depthFrame=0;
